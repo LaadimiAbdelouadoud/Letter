@@ -221,7 +221,7 @@ heart(true),
 text("Thank you for being yourself."),
 text("Thank you for letting me be myself around you."),
 text("Thank you for every laugh, every conversation, every memory, and every little moment we've shared."),
-text("I'm genuinely grateful that our paths crossed that September."),
+text("I'm genuinely grateful that our paths crossed that November."),
 text("And if I could go back to the beginning, knowing everything I know now, I'd still choose to get to know you."),
 text("I'd still choose you, Wissal.","script"),
 text("Every single time.","script"),{kind:"cover"},{kind:"ending"},{kind:"end"}];
@@ -273,7 +273,7 @@ function render(){
   const h=add("h1","title-words script");["a","love","letter"].forEach((w,i)=>{const e=add("span","",w,h);e.style.setProperty("--i",i);if(i<2)h.append(" ")});
   const dedication=add("p","dedication","for ");add("span","name","Wissal",dedication);announce("A love letter, for Wissal");
  }else if(s.kind==="intro"){
-  const h=add("h1","intro");add("span","lead","It all started on the",h);add("span","date emphasis","1st of September, 2025",h);add("span","sub","the day we first talked to each other.",h);announce(h.textContent);
+  const h=add("h1","intro");add("span","lead","It all started on the",h);add("span","date emphasis","1st of November, 2025",h);add("span","sub","the day we first talked to each other.",h);announce(h.textContent);
  }else if(s.kind==="counter"){
   const c=add("p","counter");add("span","counter-number","0",c);add("span","counter-label emphasis","",c);updateCounter();
  }else if(s.kind==="text"){
