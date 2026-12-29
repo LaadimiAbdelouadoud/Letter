@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#22211e">
+<meta name="robots" content="noindex,nofollow">
+<title>The Secret of Us</title>
+<style>
+@font-face{font-family:"Snell Roundhand";src:local("Snell Roundhand"),local("Snell Roundhand Regular"),local("SnellRoundhand");font-display:swap}
+:root{color-scheme:dark;--bg:#22211e;--paper:#fcf3de;--gold:#f2d28a;--muted:#b4a58c;--script:"Snell Roundhand","French Script MT","Edwardian Script ITC","Brush Script MT",cursive;--serif:Georgia,"Times New Roman",serif;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--paper);font-family:var(--serif);-webkit-font-smoothing:antialiased}
+body{overflow:hidden}button,input{font:inherit}button{color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:5px}button:disabled{cursor:default}
+.scene{position:relative;isolation:isolate;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:max(64px,env(safe-area-inset-top)) 24px max(76px,env(safe-area-inset-bottom));overflow:hidden;background:radial-gradient(ellipse at 50% 44%,#332d25 0%,var(--bg) 78%)}
+.scene::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 150 150' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.35' filter='url(%23grain)'/%3E%3C/svg%3E")}
+.light{position:absolute;inset:-40%;z-index:-2;pointer-events:none;background:radial-gradient(ellipse,#e9be7421,transparent 62%);opacity:0}
+.scene.sweep .light{animation:sweep 1.3s ease both}
+@keyframes sweep{0%{opacity:0;transform:translateX(-22%)}45%{opacity:1}100%{opacity:0;transform:translateX(22%)}}
+.panel{display:grid;justify-items:center;align-content:center;text-align:center;width:min(100%,900px);max-height:calc(100dvh - 140px);min-height:0}
+.enter{animation:enter .76s var(--ease) both}
+@keyframes enter{from{opacity:0;transform:translateY(22px);filter:blur(4px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+.exit{animation:exit .22s ease both}
+@keyframes exit{to{opacity:0;transform:translateY(-10px);filter:blur(2px)}}
+.script{font-family:var(--script);font-weight:400;color:var(--gold)}
+.title-words{font-size:clamp(65px,14vw,158px);line-height:1.12;letter-spacing:-.035em;margin:0}
+.title-words span{display:inline-block;animation:enter 1s var(--ease) both;animation-delay:calc(var(--i)*.15s)}
+.dedication{color:var(--paper);font:400 clamp(22px,3.2vw,38px)/1.4 var(--serif);letter-spacing:-.022em;margin:28px 0 0;animation:enter 1.4s .55s both}
+.dedication .name{font:inherit;letter-spacing:inherit;color:inherit}
+.emphasis{font-family:var(--serif);font-weight:700;color:var(--gold)}
+.story-text{max-width:760px;margin:0;line-height:1.52;letter-spacing:-.022em;font-weight:400;font-size:clamp(22px,3.2vw,38px);text-wrap:pretty}
+.story-text.emphasis{font-size:clamp(28px,5vw,56px);line-height:1.22;letter-spacing:-.025em;text-wrap:balance;font-weight:700}
+.story-text.small,.story-text.long{font-size:clamp(18px,2.8vw,30px)}
+.intro{margin:0;line-height:1.5}.intro .lead,.intro .sub{display:block;font-size:clamp(17px,2.8vw,26px);font-weight:400}
+.intro .date{display:block;font-size:clamp(34px,7.5vw,82px);line-height:1.2;margin:.12em 0 .25em}.intro .sub{color:var(--muted);font-size:clamp(17px,2.5vw,23px)}
+.counter{margin:0;width:100%;transition:transform 1.1s var(--ease)}
+.counter-number{display:block;font-size:clamp(45px,12.6vw,140px);letter-spacing:-.05em;font-weight:400;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap;line-height:1.08}
+.opening-countdown{font:700 clamp(90px,20vw,180px)/1 var(--serif);font-variant-numeric:tabular-nums;color:var(--gold);margin:0}
+.opening-countdown.pulse{animation:enter .32s var(--ease) both}
+.start-button{border:0;background:none;color:var(--gold);font:700 clamp(25px,5vw,40px)/1.2 var(--serif);padding:20px 28px;min-height:48px}
+.counter-label{display:block;font-size:clamp(30px,6vw,60px);line-height:1.1;margin-top:.25em}
+.counter-reveal .counter{transform:translateY(-58px)}
+.reveal-message{position:absolute;top:50%;left:50%;width:min(90vw,750px);transform:translate(-50%,50px);margin:0;text-align:center}
+.reveal-message .guess{font:400 clamp(14px,2vw,19px)/1.5 var(--serif);color:var(--muted);display:block;margin-bottom:9px;animation:enter .65s .15s both}
+.reveal-message .phrase{font-size:clamp(27px,4.5vw,48px);line-height:1.22;display:block;animation:enter .8s .35s both}
+.next{position:absolute;bottom:max(26px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:5;border:none;background:transparent;color:var(--muted);font:400 11px/1.4 system-ui,sans-serif;letter-spacing:.1em;padding:15px 25px;white-space:nowrap;opacity:.82}
+.next:hover{color:var(--gold);opacity:1}.next .arrow{display:block;line-height:1;letter-spacing:0;color:var(--gold);font-size:17px;margin-top:5px}
+.top-controls{position:absolute;top:max(15px,env(safe-area-inset-top));right:18px;display:flex;align-items:center;gap:8px;z-index:10}
+.icon-button{display:grid;place-items:center;min-width:42px;min-height:42px;background:#221e19a0;border:1px solid #c5a86e44;color:var(--gold);border-radius:50%;font:400 20px/1 system-ui,sans-serif;opacity:.78}
+.icon-button:hover,.icon-button:focus-visible{opacity:1;border-color:#e3c68a99}.sound-button[aria-pressed="false"]{color:var(--muted)}.media-button{font-size:17px}
+.game{position:relative;width:min(94vw,760px);height:clamp(210px,48dvh,370px)}
+.game-instruction{font:400 14px/1.4 system-ui,sans-serif;letter-spacing:.08em;color:var(--muted);margin:0 0 12px}
+.heart-button{position:absolute;display:grid;place-items:center;left:50%;top:50%;transform:translate(-50%,-50%);width:96px;height:96px;border:0;background:none;transition:left .28s var(--ease),top .28s var(--ease);border-radius:50%;padding:13px}
+.heart-shape{font:400 73px/.9 Georgia,serif;color:var(--gold);text-shadow:0 0 34px #f2d28a50;animation:heartbeat 1.8s ease-in-out infinite;display:block}
+.heart-button:hover .heart-shape{color:#ffe3a0;text-shadow:0 0 38px #f2d28a85}
+.heart-button.caught .heart-shape{animation:caught .45s var(--ease) both}
+@keyframes heartbeat{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}@keyframes caught{to{opacity:0;transform:scale(1.8)}}
+.game-status{height:22px;color:var(--gold);font-family:var(--serif);font-weight:700;font-size:20px;margin:0}
+.slider-wrap{width:min(88vw,560px);display:grid;justify-items:center;gap:22px}
+.slider-heading{max-width:760px;margin:0 0 18px;font-size:clamp(28px,4.8vw,53px);line-height:1.22}
+.slider-instruction{margin:0;color:var(--muted);font-size:clamp(17px,2.4vw,23px)}
+.slider-value{font-size:clamp(58px,9vw,90px);color:var(--gold);font-variant-numeric:tabular-nums;line-height:1}
+.range-shell{width:100%;transition:transform .6s var(--ease);position:relative}input[type="range"]{width:100%;accent-color:var(--gold);height:36px;cursor:pointer}
+.range-bounds{display:flex;justify-content:space-between;color:var(--muted);font:400 13px/1 system-ui,sans-serif;margin:0 3px}
+.action{font:500 13px/1.4 system-ui,sans-serif;background:transparent;border:1px solid #f2d28a80;color:var(--gold);border-radius:100px;padding:12px 23px}.action:hover{background:#f2d28a12}.action:disabled{opacity:.45}
+.slider-result{min-height:3.2em;color:var(--paper);font:400 clamp(17px,2.6vw,23px)/1.4 var(--serif);margin:0}
+.slider-wrap.breaking .range-shell{animation:break-apart .85s var(--ease) both}
+@keyframes break-apart{0%{transform:scaleX(1);opacity:1}45%{transform:scaleX(1.25) rotate(-2deg)}100%{transform:scaleX(1.55) rotate(2deg);opacity:0}}
+.infinity{font-size:clamp(100px,20vw,210px);font-family:Georgia,serif;color:var(--gold);line-height:.9;text-shadow:0 0 46px #f2d28a3b}
+.photo-grid{display:grid;gap:14px;justify-content:center;align-items:center;width:min(100%,1100px);grid-template-columns:repeat(var(--cols,1),minmax(0,1fr))}
+.photo-grid img{display:block;width:100%;max-height:calc(100dvh - 155px);object-fit:contain;border-radius:2px;box-shadow:0 15px 50px #0006}
+.photo-grid.single{width:min(86vw,800px)}
+.photo-missing{min-height:180px;display:grid;place-items:center;gap:15px;color:var(--muted);border:1px solid #c4a57238;border-radius:3px;padding:24px;font:400 14px/1.5 system-ui,sans-serif}
+.montage{width:min(92vw,900px);max-height:calc(100dvh - 135px);display:grid;justify-items:center;gap:8px}
+.montage img{height:min(64dvh,650px);width:min(88vw,780px);object-fit:contain;display:block}
+.ending-message{max-width:760px;margin:0;font-size:clamp(27px,5vw,53px);line-height:1.3;text-wrap:balance}
+.the-end{font:700 clamp(40px,8vw,92px)/1.2 var(--serif);color:var(--gold);margin:0;animation:enter .8s both}
+.scene.cover{background:#141310;padding:0}.scene.cover::before{display:none}.scene.cover .panel{max-height:100dvh;width:100%;height:100dvh;display:grid;grid-template: minmax(0,1fr) / minmax(0,1fr);place-items:center}.scene.cover img.final-art{height:100dvh;width:100vw;min-width:0;min-height:0;object-fit:contain;display:block}
+.scene.cover .panel.enter{animation:cover-in .3s ease both}.scene.cover .panel.exit{animation:cover-out .22s ease both}
+@keyframes cover-in{from{opacity:0}to{opacity:1}}@keyframes cover-out{from{opacity:1}to{opacity:0}}
+.scene.cover .top-controls{opacity:0;transition:opacity .2s}.scene.cover .top-controls:hover,.scene.cover .top-controls:focus-within,.scene.cover:not(.media-available) .top-controls{opacity:1}
+.cover-fallback{display:grid;place-items:center;gap:22px;text-align:center;padding:24px}.cover-fallback h1{font:700 clamp(38px,7vw,76px)/1.1 var(--serif);color:var(--gold);margin:0}.cover-fallback p{color:var(--muted);font:400 14px/1.45 system-ui}
+dialog{max-width:min(680px,92vw);width:100%;max-height:86dvh;background:#2d2922;color:var(--paper);border:1px solid #b59c6b80;border-radius:14px;padding:23px;box-shadow:0 30px 100px #0008;font:400 14px/1.5 system-ui,sans-serif;overflow:auto}
+dialog::backdrop{background:#14100cd9;backdrop-filter:blur(4px)}
+.dialog-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.dialog-head h2{font:400 31px/1.1 var(--serif);margin:0}.close-dialog{background:none;border:0;color:var(--muted);font-size:27px;padding:7px}
+.media-status{color:var(--gold);margin:10px 0}.media-intro{color:var(--muted)}.import-box{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0}
+.import-box label{background:var(--gold);border:0;color:#211d17;border-radius:100px;font-weight:600;padding:11px 18px;cursor:pointer}.import-box input{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
+.asset-list{list-style:none;padding:0;margin:12px 0}.asset-list li{display:flex;gap:8px;align-items:center;border-top:1px solid #c5a86e20;padding:8px 0;font-size:12px;overflow-wrap:anywhere}.asset-list li .asset-name{flex:1;min-width:0}.asset-list li a{color:var(--gold);white-space:nowrap}.asset-list li .ready{color:#b5c99b}
+.sr-only{position:absolute;overflow:hidden;clip-path:inset(50%);width:1px;height:1px;padding:0;margin:-1px;white-space:nowrap}
+@media(max-width:600px){.scene{padding:62px 18px 75px}.panel{max-height:calc(100dvh - 137px)}.counter-reveal .counter{transform:translateY(-55px)}.reveal-message{transform:translate(-50%,32px)}.title-words{font-size:clamp(56px,15vw,108px)}.story-text{line-height:1.46}.story-text.emphasis{line-height:1.22}.photo-grid{grid-template-columns:1fr}.montage img{height:min(60dvh,620px)}.heart-button{width:88px;height:88px}.heart-shape{font-size:66px}.top-controls{top:max(10px,env(safe-area-inset-top));right:10px}}
+@media(max-height:520px) and (orientation:landscape){.scene{padding:35px 16px 48px}.panel{max-height:calc(100dvh - 83px)}.story-text{font-size:clamp(17px,3.5vh,25px)}.story-text.emphasis{font-size:clamp(24px,6vh,42px)}.game{height:36dvh;min-height:130px}.slider-wrap{gap:8px}.slider-heading{margin:0;font-size:36px}.slider-value{font-size:42px}.counter-number{font-size:clamp(45px,15vh,80px)}.counter-reveal .counter{transform:translateY(-30px)}.reveal-message{transform:translate(-50%,28px)}.reveal-message .phrase{font-size:clamp(25px,6vh,40px)}.next{bottom:0}.photo-grid img{max-height:calc(100dvh - 95px)}}
+/* Small and touch screens: use the content's natural height, with scrolling
+   as a fallback on compact phones, landscape and larger system text sizes. */
+@media(max-width:600px),(pointer:coarse){
+ body{overflow-x:hidden;overflow-y:auto}
+ .scene{min-height:100vh;min-height:100dvh;padding:calc(64px + env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) calc(80px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px));overflow:hidden;overflow:clip}
+ .panel{width:min(100%,760px);max-height:none;min-width:0}
+ .panel>h1,.panel>h2,.panel>p{max-width:100%;overflow-wrap:break-word}
+ .title-words{font-size:clamp(52px,14vw,105px);line-height:1.05}
+ .dedication{margin-top:24px}
+ .story-text{font-size:clamp(20px,5vw,28px);line-height:1.45}
+ .story-text.long,.story-text.small{font-size:clamp(18px,4.6vw,25px)}
+ .story-text.emphasis{font-size:clamp(26px,6.4vw,40px)}
+ .intro .date{font-size:clamp(32px,7.8vw,58px)}
+ .counter-number{font-size:clamp(36px,11.5vw,80px)}
+ .counter-label{font-size:clamp(26px,7vw,42px)}
+ .counter-reveal .counter{transform:none;animation:counter-rise .75s var(--ease) both}
+ .reveal-message{position:static;transform:none;width:100%;margin:24px 0 0}
+ .reveal-message .phrase{font-size:clamp(24px,6vw,38px)}
+ .top-controls{top:calc(10px + env(safe-area-inset-top,0px));right:calc(12px + env(safe-area-inset-right,0px))}
+ .icon-button{min-width:44px;min-height:44px}
+ .next{bottom:calc(15px + env(safe-area-inset-bottom,0px));font-size:13px;padding:11px 28px;min-height:48px}
+ .game{width:100%;height:clamp(160px,43dvh,325px)}
+ .slider-wrap{width:min(100%,500px);gap:12px}
+ .slider-heading{font-size:clamp(26px,6.4vw,42px);margin:0 0 12px}
+ .slider-value{font-size:clamp(46px,13vw,68px)}
+ .slider-result{min-height:2.8em;font-size:18px}
+ input[type="range"]{height:44px;margin:0}
+ .action{min-height:44px}
+ .photo-grid,.photo-grid.single{width:100%;grid-template-columns:1fr}
+ .photo-grid img{max-height:calc(100dvh - 160px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+ .montage{width:100%;max-height:none}
+ .montage img{width:100%;height:min(68dvh,650px)}
+ .ending-message{font-size:clamp(26px,6.4vw,40px)}
+ .the-end{margin:0}
+ .scene.cover{padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);min-height:100dvh}
+ .scene.cover .panel{height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+ .scene.cover img.final-art{width:100%;height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));max-height:100%;object-fit:contain}
+}
+@keyframes counter-rise{from{transform:translateY(45px)}to{transform:translateY(0)}}
+@media(max-height:520px) and (orientation:landscape) and (pointer:coarse){
+ .scene{padding:calc(48px + env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) calc(56px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px))}
+ .title-words{font-size:clamp(52px,13vh,96px)}.dedication{font-size:20px;margin-top:14px}
+ .story-text,.story-text.long{font-size:clamp(17px,4.4vh,24px)}
+ .story-text.emphasis,.ending-message{font-size:clamp(23px,6vh,36px)}
+ .opening-countdown{font-size:clamp(70px,26vh,120px)}
+ .counter-number{font-size:clamp(36px,14vh,70px)}.counter-label{font-size:25px}
+ .reveal-message{margin-top:13px}.reveal-message .phrase{font-size:clamp(20px,5.5vh,30px)}
+ .slider-heading{font-size:clamp(24px,6.5vh,32px);margin-bottom:8px}.slider-wrap{gap:6px}
+ .slider-value{font-size:38px}.slider-result{font-size:16px;min-height:1.6em}
+ .slider-instruction{font-size:17px}.infinity{font-size:clamp(75px,25vh,135px)}
+ .game{height:clamp(125px,35dvh,200px)}.heart-button{width:76px;height:76px}.heart-shape{font-size:56px}
+ .next{bottom:calc(3px + env(safe-area-inset-bottom,0px));padding:7px 24px}
+ .photo-grid img{max-height:calc(100dvh - 120px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+ .montage img{height:62dvh}.the-end{margin:0}
+}
+@media(prefers-reduced-motion:reduce){*,*::after,*::before{animation-duration:1ms!important;transition-duration:1ms!important;animation-delay:0ms!important}}
+</style>
+</head>
+<body>
+<main id="scene" class="scene" aria-label="The Secret of Us">
+<div class="light"></div><section class="panel" id="panel"></section>
+<div class="top-controls">
+<button type="button" id="mediaBtn" class="icon-button media-button" aria-label="Prepare private photos and audio" title="Prepare private media">⋯</button>
+<button type="button" id="soundBtn" class="icon-button sound-button" aria-label="Play background music" title="Play background music" aria-pressed="false">♪</button>
+</div>
+<button type="button" class="next" id="nextBtn">click to continue<span class="arrow" aria-hidden="true">↓</span></button>
+<div id="announcement" class="sr-only" aria-live="polite"></div>
+</main>
+<audio id="music" preload="metadata"></audio>
+<dialog id="mediaDialog" aria-labelledby="mediaTitle">
+<div class="dialog-head"><h2 id="mediaTitle">Prepare the letter</h2><button class="close-dialog" id="closeMedia" aria-label="Close">×</button></div>
+<p class="media-intro">Place your original photos beside this HTML file, or select them below. Your files stay private on this device.</p>
+<p class="media-status" id="mediaStatus">Checking local media…</p>
+<div class="import-box"><label for="fileInput" tabindex="0" id="chooseLabel">Choose photos / audio</label><input type="file" id="fileInput" accept="image/*,audio/*,.mp3,.webp,.jpeg,.jpg" multiple><button class="action" id="checkMedia" type="button">Check again</button></div>
+<p class="media-intro" id="importMessage">The expected filenames are listed below. If any are missing, select the matching local files.</p><ul class="asset-list" id="assetList"></ul>
+</dialog>
+<script>
+(() => {
+"use strict";
+const $=id=>document.getElementById(id),scene=$("scene"),panel=$("panel"),nextBtn=$("nextBtn"),soundBtn=$("soundBtn"),mediaBtn=$("mediaBtn"),music=$("music"),dialog=$("mediaDialog"),announcement=$("announcement");
+const reduce=matchMedia("(prefers-reduced-motion: reduce)"),startDate=new Date("2025-09-01T00:00:00+01:00").getTime(),fmt=new Intl.NumberFormat("en-US");
+const me=[["WhatsApp Image 2026-12-29 at 16.29.57.jpeg",null],["WhatsApp Image 2026-12-29 at 16.29.57 (1).jpeg",null],["WhatsApp Image 2026-12-29 at 16.29.57 (2).jpeg",null],["WhatsApp Image 2026-12-29 at 16.29.56.jpeg",null],["WhatsApp Image 2026-12-29 at 16.29.56 (1).jpeg",null],["WhatsApp Image 2026-12-29 at 16.29.57 (3).jpeg",null],["WhatsApp Image 2026-12-29 at 16.29.57 (4).jpeg",null],["WhatsApp Image 2026-12-29 at 16.29.57 (5).jpeg",null],["WhatsApp Image 2026-12-29 at 16.29.57 (6).jpeg",null],["WhatsApp Image 2026-12-29 at 16.29.57 (7).jpeg",null]];
+const her=[["WhatsApp Image 2026-12-29 at 16.30.44.jpeg",null],["WhatsApp Image 2026-12-29 at 16.30.44 (1).jpeg",null],["WhatsApp Image 2026-12-29 at 16.30.44 (2).jpeg",null],["WhatsApp Image 2026-12-29 at 16.30.44 (3).jpeg",null],["WhatsApp Image 2026-12-29 at 16.30.44 (4).jpeg",null],["WhatsApp Image 2026-12-29 at 16.30.44 (5).jpeg",null],["WhatsApp Image 2026-12-29 at 16.30.44 (6).jpeg",null],["WhatsApp Image 2026-12-29 at 16.30.44 (7).jpeg",null],["WhatsApp Image 2026-12-29 at 16.30.45.jpeg",null],["WhatsApp Image 2026-12-29 at 16.30.45 (1).jpeg",null]];
+const date=[["WhatsApp Image 2026-12-29 at 16.31.10.jpeg",null],["WhatsApp Image 2026-12-29 at 16.31.10 (1).jpeg",null]];
+const endName="WhatsApp Image 2026-12-29 at 16.31.23.jpeg",songName="The Neighbourhood - Reflections (Official Audio).mp3",secondSongName="Gracie Abrams - Close To You (Official Visual).mp3",openingSongName="Gracie Abrams - Crazy Girl (Official Lyric Video).mp3",playlist=[openingSongName,songName,secondSongName];
+const group=(rows,folder)=>rows.map(([name,id])=>({name,id,folder,type:"image"}));
+const assets=[...group(me,"My_Pics"),...group(her,"Her_Pics"),...group(date,"Our_Pics_date"),{name:endName,id:null,folder:"Ending_Pics",type:"image"},{name:openingSongName,id:null,folder:"assets/audio",type:"audio"},{name:songName,id:null,folder:"assets/audio",type:"audio"},{name:secondSongName,id:null,folder:"assets/audio",type:"audio"}];
+const known=new Map(assets.map(a=>[a.name.toLowerCase(),a])),resolved=new Map(),objects=new Map(),assetImages=new Map();
+let checking=false,audioReady=false,firstGesture=false,musicEnabled=true,currentAudioSource="",currentTrackName=playlist[0],db=null;
+const encoded=s=>s.split("/").map(encodeURIComponent).join("/"),paths=a=>[encoded(a.folder+"/"+a.name),encoded(a.name)],getAsset=name=>resolved.get(name)||null;
+const mobile=()=>matchMedia("(max-width:600px), (pointer:coarse)").matches,text=(value,style="")=>({kind:"text",value,style}),heart=(chase=false)=>({kind:"heart",chase});
+const steps=[
+{kind:"start"},{kind:"openingCountdown"},{kind:"title"},{kind:"intro"},{kind:"counter",unit:"day",divisor:86400000},{kind:"counter",unit:"hour",divisor:3600000},{kind:"counter",unit:"minute",divisor:60000},{kind:"counter",unit:"second",divisor:1000},{kind:"counterReveal",unit:"second",divisor:1000},
+text("It's true that we've had our hardships, our ups and downs, and that the distance hasn't always been easy. But through it all, one thing has never changed."),
+text("How much I love you.","script"),
+heart(),{kind:"slider"},heart(),
+text("My love for you is immense. Sometimes, I struggle to put it into words. Sometimes, no matter what I say or do, it never feels like enough to express how deeply I love you."),
+text('And even though you sometimes think it’s all "3jilat"...'),
+text("I promise you, it's not.","script"),
+text("I genuinely love being with you. I love the way you talk, the way you think, the way you carry yourself, and even the little things you do without realising how adorable they are."),
+text("You have such a beautiful, genuine heart, and that's one of the many things I admire about you."),
+heart(),
+text("I love how close we've become.","script"),
+text("I love that we can talk about absolutely anything, without filters, without taboos, and without being afraid of being ourselves."),
+text("Even though I sometimes get a little too unhinged and kankhrej 3la saytara 😂"),
+text("But honestly, I can say without hesitation that you're the person I trust the most, the person I feel most comfortable with, and the closest person to my heart."),
+text("I respect you deeply, admire you endlessly, and love you even more.","script"),
+heart(),
+text("I still think about the day we finally met.","script"),
+text("Going to the cinema, spending time together, and simply having you by my side."),
+text("And especially those little moments when I could finally hug you, hold your hand, look into your eyes and, of course, kiss you."),
+text("After all that time spent talking through a screen, finally having you close to me felt incredibly special."),
+text("Maybe some of those moments were a little awkward, but I wouldn't change a single thing about them."),
+text("I loved every imperfect little moment because I got to experience it with you."),
+text("I loved that little moment when we exchanged chewing gum. I loved how adorably shy and embarrassed you got in public. It's one of those small, innocent moments that still makes me smile whenever I think about it."),
+{kind:"photos",names:date.slice(0,2).map(d=>d[0])},...date.slice(2).map(d=>({kind:"photos",names:[d[0]]})),
+heart(),
+text("I love watching movies with you."),
+text("I love our conversations about the most random things."),
+text("I love hearing your voice, getting a message from you, listening to you talk about your day, and making you laugh."),
+text("I love when you ask me to send you pictures of myself, and I love receiving yours. No matter how many pictures of you I've seen, I'm always excited to receive another one."),
+{kind:"montage"},
+text("I love our serious conversations just as much as our completely ridiculous ones."),
+text("Even the most ordinary moments become something special when they're shared with you."),
+text("And I think that's one of the most beautiful things about loving you."),
+text("It doesn't always take something extraordinary to make me happy."),
+text("Sometimes, it just takes you.","script"),
+heart(true),
+text("Thank you for being yourself."),
+text("Thank you for letting me be myself around you."),
+text("Thank you for every laugh, every conversation, every memory, and every little moment we've shared."),
+text("I'm genuinely grateful that our paths crossed that September."),
+text("And if I could go back to the beginning, knowing everything I know now, I'd still choose to get to know you."),
+text("I'd still choose you, Wissal.","script"),
+text("Every single time.","script"),{kind:"cover"},{kind:"ending"},{kind:"end"}];
+let index=0,transitioning=false,sceneCleanup=()=>{},countdownTimer=null,photoIndex=0,sliderReady=false;
+const node=(tag,cl,value)=>{const el=document.createElement(tag);if(cl)el.className=cl;if(value!=null)el.textContent=value;return el};
+function add(tag,cl,value,parent=panel){const el=node(tag,cl,value);parent.appendChild(el);return el}
+function button(value,cl,fn,parent=panel){const el=add("button",cl,value,parent);el.type="button";el.addEventListener("click",e=>{e.stopPropagation();fn(e)});return el}
+function announce(s){announcement.textContent=s}
+function showNext(show=true){nextBtn.hidden=!show;nextBtn.disabled=!show;nextBtn.firstChild.nodeValue=mobile()?"tap to continue":"click to continue"}
+function animatePanel(){panel.classList.remove("enter");void panel.offsetWidth;panel.classList.add("enter")}
+function sweep(){scene.classList.remove("sweep");void scene.offsetWidth;scene.classList.add("sweep")}
+function current(){return steps[index]}
+function updateCounter(now=Date.now()){
+ const s=current();if(s.kind!=="counter"&&s.kind!=="counterReveal")return;
+ const value=Math.max(0,Math.floor((now-startDate)/s.divisor));
+ const n=panel.querySelector(".counter-number"),u=panel.querySelector(".counter-label");
+ if(n)n.textContent=fmt.format(value);if(u)u.textContent=s.unit+(value===1?"":"s");
+}
+function tick(){clearTimeout(countdownTimer);updateCounter();countdownTimer=setTimeout(tick,1010-Date.now()%1000)}
+async function advance(force=false){
+ if(transitioning||index>=steps.length-1)return;const s=current();
+ if(!force){
+  if(s.kind==="openingCountdown"||s.kind==="heart"||s.kind==="cover"||(s.kind==="slider"&&!sliderReady))return;
+  if(s.kind==="montage")return;
+  if(s.kind==="photos"&&mobile()&&photoIndex<s.names.length-1){photoIndex++;renderPhotos(s);return}
+ }
+ beginMusic();transitioning=true;nextBtn.disabled=true;sceneCleanup();sceneCleanup=()=>{};sweep();
+ if(s.kind==="counter"&&s.unit==="second"&&steps[index+1].kind==="counterReveal"){
+  index++;scene.dataset.scene="counterReveal";scene.dataset.step=index;scene.classList.add("counter-reveal");
+  const p=add("p","reveal-message");add("span","guess","And guess what?",p);add("span","emphasis phrase","I've enjoyed every single second I've spent with you.",p);window.scrollTo(0,0);
+  announce("And guess what? I've enjoyed every single second I've spent with you.");updateCounter();
+  setTimeout(()=>{transitioning=false;showNext(true)},reduce.matches?0:800);return;
+ }
+ panel.classList.remove("enter");panel.classList.add("exit");
+ await new Promise(r=>setTimeout(r,reduce.matches?0:240));index++;photoIndex=0;render();
+ setTimeout(()=>{transitioning=false;nextBtn.disabled=nextBtn.hidden},reduce.matches?0:340);
+}
+function render(){
+ scene.classList.remove("counter-reveal","cover","media-available");panel.replaceChildren();panel.classList.remove("exit");
+ scene.scrollTop=0;scene.scrollLeft=0;window.scrollTo(0,0);
+ const s=current();sliderReady=false;showNext(true);scene.dataset.scene=s.kind;scene.dataset.step=index;
+ if(s.kind==="start"){
+  showNext(false);button(mobile()?"Tap to begin":"Click to begin","start-button",()=>advance(true));announce("Begin the letter.");
+ }else if(s.kind==="openingCountdown"){
+  showNext(false);const number=add("p","opening-countdown","4");const start=performance.now();let timer=null,last=4;
+  function update(){const remaining=4-Math.floor((performance.now()-start)/1000);if(remaining<=0){sceneCleanup();sceneCleanup=()=>{};index++;render();return}if(remaining!==last){last=remaining;number.textContent=String(remaining);number.classList.remove("pulse");void number.offsetWidth;number.classList.add("pulse")}}
+  timer=setInterval(update,45);sceneCleanup=()=>clearInterval(timer);announce("The letter will open in four seconds.");
+ }else if(s.kind==="title"){
+  const h=add("h1","title-words script");["a","love","letter"].forEach((w,i)=>{const e=add("span","",w,h);e.style.setProperty("--i",i);if(i<2)h.append(" ")});
+  const dedication=add("p","dedication","for ");add("span","name","Wissal",dedication);announce("A love letter, for Wissal");
+ }else if(s.kind==="intro"){
+  const h=add("h1","intro");add("span","lead","It all started on the",h);add("span","date emphasis","1st of September, 2025",h);add("span","sub","the day we first talked to each other.",h);announce(h.textContent);
+ }else if(s.kind==="counter"){
+  const c=add("p","counter");add("span","counter-number","0",c);add("span","counter-label emphasis","",c);updateCounter();
+ }else if(s.kind==="text"){
+  add("p","story-text "+(s.style==="script"?"emphasis":s.style)+(s.value.length>160&&!s.style?" long":""),s.value);announce(s.value);
+ }else if(s.kind==="heart")renderHeart(s);
+ else if(s.kind==="slider")renderSlider();
+ else if(s.kind==="photos")renderPhotos(s);
+ else if(s.kind==="montage")renderMontage();
+ else if(s.kind==="cover")renderCover();
+ else if(s.kind==="ending"){const message="I hope we get to keep making memories together for a lifetime. I love you so much, Wissal.";add("p","ending-message emphasis",message);announce(message)}
+ else if(s.kind==="end"){showNext(false);add("h1","the-end","The end.");announce("The end.")}
+ if(s.kind!=="photos")animatePanel();updateMediaControls();
+}
+function renderHeart(s){
+ showNext(false);add("p","game-instruction",s.chase?"Catch my heart":"Click the heart");
+ const field=add("div","game");field.setAttribute("aria-label",s.chase?"Catch the moving heart":"Click the heart to continue");
+ const h=button("","heart-button",onCatch,field);h.setAttribute("aria-label","Catch my heart");
+ const shape=add("span","heart-shape","♥",h);shape.setAttribute("aria-hidden","true");const status=add("p","game-status","");
+ let moves=0,deadline=0,timer=null,lastMove=-1e9,settled=!s.chase||reduce.matches,caught=false;
+ function settle(){settled=true;clearTimeout(timer);status.textContent="";h.setAttribute("aria-label","Click the heart to continue")}
+ function dodge(x,y){
+  if(settled||caught||transitioning)return false;const now=performance.now();
+  if(!deadline){deadline=now+5200;timer=setTimeout(settle,5200)}
+  if(now>=deadline||moves>=4){settle();return false}if(now-lastMove<260)return true;
+  lastMove=now;moves++;const r=field.getBoundingClientRect(),margin=Math.min(57,r.height/3,r.width/3),w=r.width,ht=r.height,px=x-r.left,py=y-r.top;
+  const candidates=[[margin,margin],[w-margin,margin],[margin,ht-margin],[w-margin,ht-margin],[w/2,margin],[w/2,ht-margin]];
+  candidates.sort((a,b)=>Math.hypot(b[0]-px,b[1]-py)-Math.hypot(a[0]-px,a[1]-py));const point=candidates[moves%2];
+  h.style.left=Math.max(margin,Math.min(w-margin,point[0]))+"px";h.style.top=Math.max(margin,Math.min(ht-margin,point[1]))+"px";status.textContent=moves===2?"Almost!":"";
+  if(moves>=4)setTimeout(settle,400);return true;
+ }
+ function near(e){if(e.pointerType==="touch")return;const r=h.getBoundingClientRect();if(Math.hypot(e.clientX-(r.left+r.width/2),e.clientY-(r.top+r.height/2))<68)dodge(e.clientX,e.clientY)}
+ function onCatch(e){
+  if(caught||transitioning)return;if(!settled&&e.detail!==0&&dodge(e.clientX,e.clientY))return;
+  caught=true;settle();h.classList.add("caught");h.disabled=true;status.textContent=s.chase?"You caught it.":"";
+  beginMusic();setTimeout(()=>advance(true),reduce.matches?0:420);
+ }
+ field.addEventListener("pointermove",near);h.addEventListener("pointerdown",e=>{if(e.pointerType==="touch"&&!settled&&dodge(e.clientX,e.clientY))e.preventDefault()});
+ sceneCleanup=()=>{clearTimeout(timer);field.removeEventListener("pointermove",near)};
+ announce(s.chase?"Catch my heart. It may move a few times before you can catch it.":"Click the heart to continue.");
+}
+function renderSlider(){
+ showNext(false);add("h2","slider-heading emphasis","How much do you think I love you?");
+ const wrap=add("div","slider-wrap");add("p","slider-instruction","On a scale from 1 to 10.",wrap);
+ const value=add("div","slider-value","5",wrap),rangeShell=add("div","range-shell",null,wrap);
+ const range=add("input","",null,rangeShell);range.type="range";range.min="1";range.max="10";range.value="5";range.step="1";range.setAttribute("aria-label","How much do you think I love you?");
+ const bounds=add("div","range-bounds",null,rangeShell);add("span","","1",bounds);add("span","","10",bounds);range.addEventListener("input",()=>{value.textContent=range.value});
+ const result=add("p","slider-result","",wrap);let submitted=false,timer=null;
+ const submit=button("Is that your final answer?","action",()=>{
+  if(submitted||transitioning)return;submitted=true;range.disabled=true;submit.disabled=true;beginMusic();
+  result.textContent=range.value+"? Really? Not even close.";wrap.classList.add("breaking");
+  if(!reduce.matches)value.animate([{transform:"translateX(0)"},{transform:"translateX(-8px)"},{transform:"translateX(8px)"},{transform:"translateX(0)"}],{duration:360});
+  timer=setTimeout(()=>{wrap.replaceChildren();add("div","infinity","∞",wrap);add("p","story-text small","There isn't a number big enough.",wrap);animatePanel();sliderReady=true;showNext(true);announce("There isn't a number big enough. Infinity.")},reduce.matches?0:1050);
+ },wrap);
+ sceneCleanup=()=>clearTimeout(timer);announce("How much do you think I love you? On a scale from one to ten.");
+}
+function missingBox(parent,label="This memory isn't loaded yet."){
+ const m=add("div","photo-missing",null,parent);add("span","",label,m);button("Load private media","action",openMedia,m);return m;
+}
+function photo(parent,name,alt){const src=getAsset(name);if(!src){missingBox(parent);return}const i=add("img","",null,parent);i.src=src;i.alt=alt;i.decoding="async";i.addEventListener("error",()=>{i.remove();missingBox(parent)},{once:true})}
+function renderPhotos(s){
+ panel.replaceChildren();scene.scrollTop=0;scene.scrollLeft=0;window.scrollTo(0,0);const names=mobile()?[s.names[Math.min(photoIndex,s.names.length-1)]]:s.names;
+ const grid=add("div","photo-grid"+(names.length===1?" single":""));grid.style.setProperty("--cols",names.length);
+ names.forEach(name=>{const box=add("div","",null,grid);photo(box,name,"Our first date, photograph "+(date.findIndex(d=>d[0]===name)+1))});
+ animatePanel();showNext(true);announce("Photographs from our first date.");
+}
+function renderMontage(){
+ showNext(false);const all=[...her.map(x=>({name:x[0],side:"Pictures you sent me"})),...me.map(x=>({name:x[0],side:"Pictures I sent you"}))],available=all.filter(a=>getAsset(a.name)),montage=add("div","montage");
+ if(!available.length){const timer=setTimeout(()=>advance(true),1000);sceneCleanup=()=>clearTimeout(timer);return}
+ const img=add("img","",null,montage);
+ let pos=0,delay=reduce.matches?900:300,timer=null;
+ function draw(){const a=available[pos];if(!a)return;img.src=getAsset(a.name);img.alt=a.side}
+ function schedule(){timer=setTimeout(()=>{if(pos+1>=available.length){advance(true);return}pos++;draw();schedule()},delay)}
+ draw();schedule();sceneCleanup=()=>clearTimeout(timer);
+}
+function renderCover(){
+ sceneCleanup();scene.classList.add("cover");showNext(false);const src=getAsset(endName);mediaBtn.hidden=!!src;
+ let timer=null;
+ if(src){scene.classList.add("media-available");const i=add("img","final-art");i.alt="The Secret of Us - our photograph together";const startTimer=()=>{clearTimeout(timer);timer=setTimeout(()=>advance(true),2000)};i.addEventListener("load",startTimer,{once:true});i.addEventListener("error",()=>{resolved.delete(endName);render()},{once:true});i.src=src}
+ else{const fallback=add("div","cover-fallback");add("h1","","The Secret of Us",fallback);add("p","","Your original cover artwork has not been loaded yet.",fallback);button("Load cover","action",openMedia,fallback)}
+ sceneCleanup=()=>clearTimeout(timer);
+ announce("The Secret of Us.");
+}
+function beginMusic(){if(!firstGesture){firstGesture=true;if(musicEnabled)tryPlay()}}
+function tryPlay(){if(!musicEnabled)return;const p=music.play();if(p?.catch)p.catch(()=>updateSound())}
+function updateSound(){const playing=!music.paused&&!music.ended;soundBtn.setAttribute("aria-pressed",String(playing));soundBtn.setAttribute("aria-label",playing?"Pause background music":"Play background music");soundBtn.title=playing?"Pause background music":"Play background music";soundBtn.textContent=playing?"♫":"♪"}
+function setAudio(src,name=currentTrackName){if(!src||currentAudioSource===src&&currentTrackName===name)return;currentTrackName=name;currentAudioSource=src;audioReady=false;music.src=src;music.volume=.45;music.loop=false;music.load()}
+music.addEventListener("playing",updateSound);music.addEventListener("pause",updateSound);music.addEventListener("loadedmetadata",()=>{audioReady=true;resolved.set(currentTrackName,currentAudioSource);updateMediaControls();if(firstGesture&&musicEnabled)tryPlay()});
+music.addEventListener("ended",()=>{const next=playlist[(playlist.indexOf(currentTrackName)+1)%playlist.length];const src=getAsset(next)||encoded(next);setAudio(src,next);if(musicEnabled)tryPlay()});
+music.addEventListener("error",()=>{audioReady=false;if(resolved.get(currentTrackName)===currentAudioSource)resolved.delete(currentTrackName);updateMediaControls();if(firstGesture&&musicEnabled){const fallback=playlist.find(n=>n!==currentTrackName&&getAsset(n));if(fallback){setAudio(getAsset(fallback),fallback);tryPlay()}}});
+soundBtn.addEventListener("click",e=>{e.stopPropagation();firstGesture=true;if(!music.paused){musicEnabled=false;music.pause()}else{musicEnabled=true;if(!audioReady&&music.error)openMedia();else tryPlay()}updateSound()});
+function updateMediaControls(){const count=assets.filter(a=>resolved.has(a.name)).length;mediaBtn.hidden=count===assets.length||scene.classList.contains("cover")&&resolved.has(endName);$("mediaStatus").textContent=count+" / "+assets.length+" media files ready";if(dialog.open)renderAssetList()}
+function renderAssetList(){
+ const list=$("assetList");list.replaceChildren();assets.forEach(a=>{const li=add("li","",null,list);add("span","asset-name",a.name,li);
+ if(resolved.has(a.name))add("span","ready","Ready",li);else if(a.id){const l=add("a","","Download",li);l.href="https://chatgpt.com/api/library/files/"+a.id+"/download";l.target="_blank";l.rel="noopener noreferrer"}else add("span","","Missing",li)
+ });
+}
+function openMedia(){if(!dialog.open)dialog.showModal();updateMediaControls();renderAssetList()}
+mediaBtn.addEventListener("click",e=>{e.stopPropagation();openMedia()});$("closeMedia").addEventListener("click",()=>dialog.close());
+$("chooseLabel").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("fileInput").click()}});
+function preloadImage(name,src){return new Promise(resolve=>{const im=new Image();im.onload=()=>{assetImages.set(name,im);resolve(true)};im.onerror=()=>resolve(false);im.src=src})}
+function probeAudio(src){return new Promise(resolve=>{const test=new Audio();let done=false;const finish=b=>{if(done)return;done=true;clearTimeout(t);test.onloadedmetadata=null;test.onerror=null;test.removeAttribute("src");test.load();resolve(b)};const t=setTimeout(()=>finish(false),3500);test.preload="metadata";test.onloadedmetadata=()=>finish(true);test.onerror=()=>finish(false);test.src=src})}
+async function checkAssets(){
+ if(checking)return;checking=true;
+ await Promise.all(assets.map(async a=>{if(resolved.has(a.name))return;for(const src of paths(a)){const ok=a.type==="image"?await preloadImage(a.name,src):await probeAudio(src);if(ok){resolved.set(a.name,src);if(a.type==="audio"&&a.name===currentTrackName)setAudio(src,a.name);break}}}));
+ checking=false;updateMediaControls();if(current().kind==="photos")renderPhotos(current());else if(current().kind==="cover")render();
+}
+function openDB(){return new Promise(resolve=>{try{const req=indexedDB.open("the-secret-of-us-private-v1",1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains("media"))req.result.createObjectStore("media")};req.onsuccess=()=>resolve(req.result);req.onerror=()=>resolve(null);req.onblocked=()=>resolve(null)}catch{resolve(null)}})}
+function dbGet(name){return new Promise(resolve=>{if(!db)return resolve(null);try{const req=db.transaction("media","readonly").objectStore("media").get(name);req.onsuccess=()=>resolve(req.result||null);req.onerror=()=>resolve(null)}catch{resolve(null)}})}
+function dbPut(name,file){return new Promise(resolve=>{if(!db)return resolve(false);try{const tx=db.transaction("media","readwrite");tx.objectStore("media").put(file,name);tx.oncomplete=()=>resolve(true);tx.onerror=()=>resolve(false);tx.onabort=()=>resolve(false)}catch{resolve(false)}})}
+async function installBlob(a,file,persist=true){
+ if(objects.has(a.name))URL.revokeObjectURL(objects.get(a.name));const src=URL.createObjectURL(file);
+ const ok=a.type==="image"?await preloadImage(a.name,src):await probeAudio(src);if(!ok){URL.revokeObjectURL(src);return false}
+ objects.set(a.name,src);resolved.set(a.name,src);if(a.type==="audio"&&a.name===currentTrackName)setAudio(src,a.name);if(persist)await dbPut(a.name,file);return true;
+}
+$("fileInput").addEventListener("change",async e=>{
+ const files=[...e.target.files];let added=0,unknown=0;for(const file of files){const a=known.get(file.name.toLowerCase());if(!a){unknown++;continue}if(await installBlob(a,file))added++}
+ $("importMessage").textContent=added+" file(s) loaded."+(unknown?" "+unknown+" filename(s) did not match the originals.":"")+(db?" Saved privately in this browser when supported.":" Available for this session; for future visits, place them beside the HTML file.");e.target.value="";updateMediaControls();if(current().kind==="photos")renderPhotos(current());else if(current().kind==="cover")render();
+});
+$("checkMedia").addEventListener("click",()=>checkAssets());
+async function restoreAndCheck(){db=await openDB();if(db)await Promise.all(assets.map(async a=>{const f=await dbGet(a.name);if(f)await installBlob(a,f,false)}));await checkAssets()}
+nextBtn.addEventListener("click",e=>{e.stopPropagation();advance()});
+scene.addEventListener("click",e=>{if(e.target.closest("button,input,a,dialog,label"))return;if(!dialog.open){beginMusic();advance()}});
+document.addEventListener("keydown",e=>{if(e.repeat||dialog.open||e.ctrlKey||e.metaKey||e.altKey||e.target.closest("button,input,a,label"))return;if(e.key==="Enter"||e.key===" "){e.preventDefault();if(current().kind==="heart")panel.querySelector(".heart-button")?.focus();else advance()}});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)tick()});
+setAudio(encoded(playlist[0]),playlist[0]);render();tick();restoreAndCheck();
+})();
+</script>
+</body>
+</html>
